@@ -1,0 +1,17 @@
+[project]
+name = "pixoo64"
+version = "0.1.0"
+description = "Display things on a Divoom Pixoo64 via its local HTTP API"
+readme = "README.md"
+authors = [
+    { name = "halfdonebutinthemaking", email = "martin@zodor.de" }
+]
+requires-python = ">=3.12"
+dependencies = []
+
+[project.scripts]
+pixoo64 = "pixoo64:main"
+
+[build-system]
+requires = ["uv_build>=0.13.12,<0.14.0"]
+build-backend = "uv_build"

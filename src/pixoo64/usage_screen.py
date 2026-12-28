@@ -29,10 +29,12 @@ AMBER = (255, 170, 60)
 
 
 def _sessions_badge(c: Canvas, counts: dict[str, int]) -> None:
-    """Right-aligned '<dot>busy <dot>idle' in the header (other counts as idle,
-    shown amber only if nothing is idle)."""
-    idle = counts["idle"] + counts["other"]
-    items = [(GREEN, counts["busy"]), (IDLE if counts["idle"] else AMBER, idle)]
+    """Right-aligned '<dot>busy <dot>bg <dot>idle' in the header; the amber
+    background-shell group is left out when it is empty."""
+    items = [(GREEN, counts["busy"])]
+    if counts["bg"]:
+        items.append((AMBER, counts["bg"]))
+    items.append((IDLE, counts["idle"]))
     x = SIZE - 1
     for color, n in reversed(items):
         s = str(n)

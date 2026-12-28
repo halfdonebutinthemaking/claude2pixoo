@@ -4,7 +4,8 @@
 
 Shows your Claude Code token usage and live sessions on a Divoom Pixoo64:
 
-- **Header:** how many Claude Code sessions are running (green) and idle (grey) right now.
+- **Header:** how many Claude Code sessions are working (green), waiting while a
+  background shell runs (amber) and idle (grey) right now.
 - **Rows:** tokens used today, this week (from Monday), this month and all time.
 - **Bar chart:** daily usage over the last 14 days, today in orange.
 
@@ -52,8 +53,8 @@ reads are usually around 99% of the total.
   grouped by local date.
 - **Sessions:** each running Claude Code process keeps `~/.claude/sessions/<pid>.json`
   with a `busy` or `idle` status. Only processes that are still running as `claude`
-  are counted. Any other status (such as `shell`) is shown as idle, in amber if no
-  session is plainly idle.
+  are counted. A session that isn't busy but has a background shell running (a
+  `zsh -c source ~/.claude/shell-snapshots/…` child process) counts as amber.
 
 This covers Claude Code on this computer only, not claude.ai chats or other
 machines. Pro and Max plans have no official API for usage; the Usage & Cost API

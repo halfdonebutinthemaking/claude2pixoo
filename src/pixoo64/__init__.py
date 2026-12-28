@@ -82,8 +82,8 @@ def cmd_usage(args) -> None:
         sess = None if args.no_sessions else counts(live_sessions())
         print(time.strftime("%H:%M ") + "  ".join(
             f"{k}={human(t.total)} (out {human(t.output)})" for k, t in s.items())
-            + (f"  sessions={sess['open']} busy={sess['busy']} idle={sess['idle']}"
-               f" other={sess['other']}" if sess else ""))
+            + (f"  sessions={sess['open']} busy={sess['busy']} bg={sess['bg']}"
+               f" idle={sess['idle']}" if sess else ""))
         frame = render(usage, metric=args.metric, days=args.days, sessions=sess)
         if args.preview:
             preview_png(frame, args.preview)

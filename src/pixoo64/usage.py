@@ -55,7 +55,7 @@ class Usage:
             all_time.add(v)
         return {
             "day": self.between(today, today),
-            "week": self.between(today - timedelta(days=today.weekday()), today),
+            "week": self.between(today - timedelta(days=6), today),  # last 7 days
             "month": self.between(today.replace(day=1), today),
             "total": all_time,
         }

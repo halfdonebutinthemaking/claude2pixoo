@@ -6,7 +6,7 @@ Shows your Claude Code token usage and live sessions on a Divoom Pixoo64:
 
 - **Header:** how many Claude Code sessions are working (green), waiting while a
   background shell runs (amber) and idle (grey) right now.
-- **Rows:** tokens used today, this week (from Monday), this month and all time.
+- **Rows:** tokens used today, the last 7 days, this month and all time.
 - **Bar chart:** daily usage over the last 14 days, today in orange.
 
 It reads Claude Code's local files and talks to the Pixoo over its local HTTP API,
